@@ -104,6 +104,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       async
       src="https://analytics.cards.pokemon-tcg.exchange/count.js"
     ></script>
+    <!-- Patou: time on page and scroll depth next to GoatCounter, for the same page views (no cookie, no identifier) -->
+    <script is:inline data-patou async src="https://analytics.cards.pokemon-tcg.exchange/patou/script.js"></script>
   </body>
 </html>
 
