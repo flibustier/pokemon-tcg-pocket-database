@@ -262,12 +262,7 @@ Contributions are welcome! If you have any suggestions or improvements, feel fre
 
 If you want to add a new language, just create a `cards.[Language Code (two letters)].json` file and use `npm run build` to generate the others variations.
 
-### Adding a set
-
-1. On the page of the set on pokemon-zone.com, copy the HTML of the cards (the site refuses scripts),
-2. run `bun run update-set`, or `bun run update-set "Pack name"` for each pack when the set has several.
-
-It reads the clipboard (or `scraps.html`), then updates the cards, `sets.json`, the images, the names in all languages and `cards.extra.json`, and lists what is left to do by hand. The set logos that their host refuses to scripts are opened in Chrome: save each tab with ⌘S in `~/Downloads`, they are imported as they come (`bun run import-logos` does only this). Do the same with the page of the current promo set. It can be run again at any time.
+To add a set or publish a version, see [RELEASE.md](https://github.com/flibustier/pokemon-tcg-pocket-database/blob/main/RELEASE.md).
 
 ## Roadmap
 

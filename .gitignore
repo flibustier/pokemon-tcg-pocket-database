@@ -1,6 +1,7 @@
 node_modules
 package
 *.tgz
+*.zip
 .DS_Store
 .save
 scraps.html
