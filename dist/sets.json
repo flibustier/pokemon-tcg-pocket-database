@@ -457,6 +457,23 @@
       "packs": ["Dual Fusion Mega Mewtwo X", "Dual Fusion Pikachu"]
     },
     {
+      "code": "C2",
+      "releaseDate": "2026-12-16",
+      "count": 132,
+      "name": {
+        "en": "Legend of the Silver Ocean",
+        "fr": "Légende des Océans d’Argent",
+        "de": "Legende des Silbernen Meeres",
+        "es": "La Leyenda del Mar Plateado",
+        "it": "La Leggenda del Mare Argentato",
+        "pt": "Lenda do Oceano Prateado",
+        "ja": "銀海の伝説",
+        "ko": "은빛 바다의 전설",
+        "zh": "銀海傳說"
+      },
+      "packs": ["Legend of the Silver Ocean"]
+    },
+    {
       "code": "PROMO-C",
       "releaseDate": "2026-10-29",
       "name": {

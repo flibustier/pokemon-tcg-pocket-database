@@ -252,7 +252,7 @@ And also a language specific subdirectory :
 
 They list the same cards as `cards.json`. A name we could not source yet stays in English: Team Rocket’s Researcher in Spanish and Rainbow Cave in Portuguese. `bun ./scripts/translate.ts es` lists them.
 
-Except for German, the names come from [TCGdex](https://tcgdex.dev) (MIT) and [PokeAPI](https://github.com/PokeAPI/pokeapi) (BSD-3-Clause), from [Bulbapedia](https://bulbapedia.bulbagarden.net) for the Trainer cards, and for French from @adriendeval's contribution.
+Except for German up to C1, the names come from [TCGdex](https://tcgdex.dev) (MIT) and [PokeAPI](https://github.com/PokeAPI/pokeapi) (BSD-3-Clause), from [Bulbapedia](https://bulbapedia.bulbagarden.net) for the Trainer cards, and for French from @adriendeval's contribution.
 
 Want an other language ? Help us build it !
 
@@ -261,6 +261,13 @@ Want an other language ? Help us build it !
 Contributions are welcome! If you have any suggestions or improvements, feel free to open an issue or submit a pull request.
 
 If you want to add a new language, just create a `cards.[Language Code (two letters)].json` file and use `npm run build` to generate the others variations.
+
+### Adding a set
+
+1. On the page of the set on pokemon-zone.com, copy the HTML of the cards (the site refuses scripts),
+2. run `bun run update-set`, or `bun run update-set "Pack name"` for each pack when the set has several.
+
+It reads the clipboard (or `scraps.html`), then updates the cards, `sets.json`, the images, the names in all languages and `cards.extra.json`, and lists what is left to do by hand. The set logos that their host refuses to scripts are opened in Chrome: save each tab with ⌘S in `~/Downloads`, they are imported as they come (`bun run import-logos` does only this). Do the same with the page of the current promo set. It can be run again at any time.
 
 ## Roadmap
 

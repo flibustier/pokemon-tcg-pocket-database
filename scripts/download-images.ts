@@ -222,7 +222,7 @@ const downloadImages = async () => {
       await Bun.write(MISSINGS_FILE, missings.join("\n") + "\n");
       console.warn(
         `${missings.length} set logo(s) missing, URLs written to missings.txt. ` +
-          "Save them from your browser, then run `bun run import-logos [directory]` (default: ~/Downloads)",
+          "`bun run import-logos [directory]` opens them in Chrome and imports them once saved (default: ~/Downloads)",
       );
     } else {
       rmSync(MISSINGS_FILE, { force: true });

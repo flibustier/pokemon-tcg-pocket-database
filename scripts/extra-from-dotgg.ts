@@ -35,6 +35,12 @@ const TRAINER_TYPES: Record<string, string> = {
   "Max Repel": "item",
   "Full Heal": "item",
   "Genome Converter Y": "item",
+  "Silver Feather": "item",
+  "Giant Bomb": "tool",
+  Canari: "supporter",
+  Grimsley: "supporter",
+  "Young Expeditioner": "supporter",
+  "Sunken Temple": "stadium",
 };
 
 type DotggCard = {

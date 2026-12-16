@@ -1,5 +1,5 @@
 /**
- * Writes dist/cards.<lang>.json: `bun ./scripts/translate.ts es|fr|it|ja|ko|pt|zh`, then `bun run build`.
+ * Writes dist/cards.<lang>.json: `bun ./scripts/translate.ts de|es|fr|it|ja|ko|pt|zh`, then `bun run build`.
  *
  * Each name comes from, in this order:
  * - Pokemon: the species names of the video games (PokeAPI), with the regional form, Mega and ex
@@ -21,7 +21,10 @@ type Names = Map<string, string>;
 type Language = {
   /** Language of the species names. Portuguese has none: it keeps the English ones, but for TCGdex's */
   pokeApi?: string;
-  /** TCGdex has no Pocket card in Japanese, Korean and Chinese, and no link from their paper cards to the English ones */
+  /**
+   * TCGdex has no Pocket card in Japanese, Korean and Chinese, and no link from their paper cards to the English ones.
+   * It writes the German names another way ("Glurak-ex", "Mega-Glurak")
+   */
   tcgdex?: { pocket: string; paper: string };
   bulbapedia: string[];
   ex: string;
@@ -37,6 +40,40 @@ type Language = {
 };
 
 const LANGUAGES: Record<string, Language> = {
+  // As in cards.de.json, which was first made from pokewiki.de
+  de: {
+    pokeApi: "6",
+    bulbapedia: ["de"],
+    ex: " ex",
+    mega: "Mega ",
+    rocket: "Team Rockets *",
+    regions: {
+      Alolan: "Alola-*",
+      Galarian: "Galar-*",
+      Hisuian: "Hisui-*",
+      Paldean: "Paldea-*",
+      "Origin Forme": "Ur-*",
+    },
+    forms: {
+      "Heat Rotom": "Hitze-Rotom",
+      "Wash Rotom": "Wasch-Rotom",
+      "Frost Rotom": "Frost-Rotom",
+      "Fan Rotom": "Wirbel-Rotom",
+      "Mow Rotom": "Schneid-Rotom",
+      "Dusk Mane Necrozma": "Abendmähne-Necrozma",
+      "Dawn Wings Necrozma": "Morgenschwingen-Necrozma",
+      "Ultra Necrozma": "Ultra-Necrozma",
+      "Teal Mask Ogerpon": "Türkisgrüne-Maske-Ogerpon",
+      "Wellspring Mask Ogerpon": "Brunnenmaske-Ogerpon",
+      "Hearthflame Mask Ogerpon": "Ofenmaske-Ogerpon",
+      "Cornerstone Mask Ogerpon": "Fundamentmaske-Ogerpon",
+      "Castform Sunny Form": "Formeo Sonnenform",
+      "Castform Rainy Form": "Formeo Regenform",
+      "Castform Snowy Form": "Formeo Schneeform",
+      "Single Strike Urshifu": "Fokussierter-Angriff-Wulaosu",
+      "Rapid Strike Urshifu": "Fließender-Angriff-Wulaosu",
+    },
+  },
   es: {
     pokeApi: "7",
     tcgdex: { pocket: "es", paper: "es" },
@@ -155,11 +192,12 @@ const LANGUAGES: Record<string, Language> = {
       "Single Strike Urshifu": "일격우라오스",
       "Rapid Strike Urshifu": "연격우라오스",
     },
-    // Not the name that their own romanization spells. The fossil is the one of the games (PokeAPI)
+    // Not the name that their own romanization spells. The fossil and the feather are the ones of the games (PokeAPI)
     wrong: {
       "Blue's Provocation": "그린의 도발",
       "Plume Fossil": "깃털화석",
       "Poké Mart Guy": "프렌들리숍 직원",
+      "Silver Feather": "은빛깃털",
     },
   },
   // Brazilian
