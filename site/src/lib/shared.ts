@@ -139,6 +139,8 @@ export const TYPES: Record<string, string> = {
   tool: "Tool",
   stadium: "Stadium",
   fossil: "Fossil",
+  // Its kind is not known yet, see data.ts
+  trainer: "Trainer",
 };
 
 export const STAGES: Record<string, string> = {

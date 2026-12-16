@@ -13,7 +13,8 @@ const { set, cards, scale = cards.length } = Astro.props;
 
 const lines = new Map<string, string>();
 cards.forEach((card, i) => {
-  const color = card.element ?? "trainer";
+  // The element of a new card may not be known yet, see data.ts
+  const color = card.element ?? (card.type === "pokemon" ? "unknown" : "trainer");
   const top = 100 - (RARITY_HEIGHTS[card.rarity] ?? 50);
   lines.set(color, `${lines.get(color) ?? ""}M${i + 0.5} ${top}V100`);
 });

@@ -191,6 +191,7 @@ select.field {
 .el-dragon { --element: var(--dragon); }
 .el-colorless { --element: var(--colorless); }
 .el-trainer { --element: var(--trainer); }
+.el-unknown { --element: var(--line-strong); }
 
 /* A card image holds its place before it loads, and when it cannot */
 .card-image {

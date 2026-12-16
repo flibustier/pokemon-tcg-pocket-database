@@ -366,7 +366,7 @@ const missingExtra =
   setCards.length - extra.filter((card) => card.set === code).length;
 if (missingExtra) {
   warnings.push(
-    `${missingExtra} cards not in cards.extra.json, so not on the website: wait for dotgg, then \`bun run extra\``,
+    `${missingExtra} cards not in cards.extra.json, so without element or HP on the website: wait for dotgg, then \`bun run extra\``,
   );
 }
 

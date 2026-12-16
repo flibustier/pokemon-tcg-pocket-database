@@ -1,5 +1,6 @@
 // Build time only: reads the published JSON files of ../dist.
-import rawCards from "../../../dist/cards.extra.json";
+import baseCards from "../../../dist/cards.json";
+import extraCards from "../../../dist/cards.extra.json";
 import rawSets from "../../../dist/sets.json";
 import rawRarities from "../../../dist/rarities.json";
 import rawPullRates from "../../../dist/pullRates.json";
@@ -27,8 +28,21 @@ export const version = npmPackage.version;
 export const rarities = rawRarities as Record<string, Rarity>;
 export const pullRates = rawPullRates as unknown as Record<string, Record<string, PackRates>>;
 
-/** The cards exactly as they are in cards.extra.json. */
-export const rawCardsById = new Map((rawCards as RawCard[]).map((card) => [cardId(card), card]));
+const extraById = new Map((extraCards as RawCard[]).map((card) => [cardId(card), card]));
+const typesByName = new Map((extraCards as RawCard[]).map(({ name, type }) => [name, type]));
+
+// cards.extra.json gets the cards of a new set days after cards.json: until then, they are shown without
+// element, HP… Only their type is known, from the name of the image, or from another print for the Trainers.
+const rawCards = (baseCards as (RawCard & { name: string; image: string })[]).map(
+  (card): RawCard =>
+    extraById.get(cardId(card)) ?? {
+      ...card,
+      type: card.image.startsWith("cPK") ? "pokemon" : (typesByName.get(card.name) ?? "trainer"),
+    },
+);
+
+/** The cards as they are in cards.extra.json, or in cards.json (plus their type) for those it does not have yet. */
+export const rawCardsById = new Map(rawCards.map((card) => [cardId(card), card]));
 
 export const cards: Card[] = (rawCards as any[]).map((card) => ({
   set: card.set,
